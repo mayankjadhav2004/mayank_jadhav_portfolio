@@ -1,4 +1,5 @@
-
+import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import { Mail, Phone, Github, Linkedin, Send, MapPin } from "lucide-react";
 
@@ -30,41 +31,46 @@ const contactDetails = [
 ];
 
 export default function Contact() {
-  const handleSubmit = (e) => {
+  const [status, setStatus] = useState("");
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setStatus("Sending...");
 
-    const form = new FormData(e.target);
-    const name = form.get("name");
-    const email = form.get("email");
-    const subject = form.get("subject");
-    const message = form.get("message");
+    try {
+      await emailjs.sendForm(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        e.target,
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
+      );
 
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-
-    window.location.href =
-      `mailto:mayankjadhav3212@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setStatus("Message sent successfully!");
+      e.target.reset();
+    } catch (error) {
+      console.error(error);
+      setStatus("Failed to send message. Please try again.");
+    }
   };
 
   return (
     <section id="contact" className="section contact-section">
       <div className="container">
-        <motion.div
-          className="contact-heading"
+        <motion.div className="contact-heading"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
+          viewport={{ once: true }}>
           <h2>Get In Touch</h2>
           <p>Let's discuss your next opportunity or project.</p>
         </motion.div>
 
         <div className="contact-layout">
-          <motion.div
-            className="contact-info"
+          <motion.div className="contact-info"
             initial={{ opacity: 0, x: -25 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
+            viewport={{ once: true }}>
             <h3>Let's Connect!</h3>
             <p className="contact-intro">
               I'm always interested in hearing about new opportunities,
@@ -73,9 +79,8 @@ export default function Contact() {
             </p>
 
             <div className="contact-info-list">
-              {contactDetails.map((item, index) => {
+              {contactDetails.map((item) => {
                 const Icon = item.icon;
-
                 return (
                   <motion.a
                     href={item.link}
@@ -84,11 +89,8 @@ export default function Contact() {
                     className="contact-info-card"
                     key={item.title}
                     whileHover={{ x: 6 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <span className="contact-icon">
-                      <Icon size={21} />
-                    </span>
+                    transition={{ duration: 0.2 }}>
+                    <span className="contact-icon"><Icon size={21} /></span>
                     <span>
                       <strong>{item.title}</strong>
                       <small>{item.value}</small>
@@ -98,9 +100,7 @@ export default function Contact() {
               })}
 
               <div className="contact-info-card location-card">
-                <span className="contact-icon">
-                  <MapPin size={21} />
-                </span>
+                <span className="contact-icon"><MapPin size={21} /></span>
                 <span>
                   <strong>Location</strong>
                   <small>Indore, Madhya Pradesh, India</small>
@@ -114,49 +114,30 @@ export default function Contact() {
             onSubmit={handleSubmit}
             initial={{ opacity: 0, x: 25 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
+            viewport={{ once: true }}>
             <h3>Send Me a Message</h3>
 
             <label htmlFor="contact-name">Full Name</label>
-            <input
-              id="contact-name"
-              name="name"
-              type="text"
-              placeholder="Enter your name"
-              required
-            />
+            <input id="contact-name" name="name" type="text"
+              placeholder="Enter your name" required />
 
             <label htmlFor="contact-email">Email Address</label>
-            <input
-              id="contact-email"
-              name="email"
-              type="email"
-              placeholder="Enter your email"
-              required
-            />
+            <input id="contact-email" name="email" type="email"
+              placeholder="Enter your email" required />
 
             <label htmlFor="contact-subject">Subject</label>
-            <input
-              id="contact-subject"
-              name="subject"
-              type="text"
-              placeholder="What is this about?"
-              required
-            />
+            <input id="contact-subject" name="title" type="text"
+              placeholder="What is this about?" required />
 
             <label htmlFor="contact-message">Message</label>
-            <textarea
-              id="contact-message"
-              name="message"
-              rows="5"
-              placeholder="Write your message..."
-              required
-            />
+            <textarea id="contact-message" name="message" rows="5"
+              placeholder="Write your message..." required />
 
             <button type="submit" className="contact-submit">
               Send Message <Send size={17} />
             </button>
+
+            {status && <p role="status">{status}</p>}
           </motion.form>
         </div>
       </div>

@@ -179,14 +179,14 @@
 .hero-overlap .hero-details {
   display: grid;
   grid-template-columns: 1.1fr .9fr;
-  gap: 60px;
+  gap: 35px;
   align-items: center;
-  padding-top: 36px;
+  padding-top: 12px;
 }
 
 .hero-overlap .hero-detail-copy h2 {
   font: 600 clamp(28px, 3.2vw, 39px) 'Space Grotesk', sans-serif;
-  margin: 18px 0 0;
+  margin: 10px 0 0;
   color: #e7e9f5;
 }
 
@@ -201,7 +201,7 @@
 }
 
 .hero-overlap .hero-detail-copy .socials {
-  margin-top: 24px;
+  margin-top: 12px;
 }
 
 .hero-overlap .hero-detail-side {
@@ -994,4 +994,187 @@
 
 .banner-name {
   word-spacing: 0.35em;
+}
+
+
+/* Hero name with circular profile image */
+
+.hero-overlap .hero-banner {
+  display: flex;
+  align-items: center;
+}
+
+.hero-overlap .banner-name {
+  left: 5% !important;
+  width: 65% !important;
+  text-align: left !important;
+  font-size: clamp(65px, 8vw, 115px) !important;
+  white-space: normal !important;
+  z-index: 3 !important;
+}
+
+.hero-overlap .banner-photo-wrap {
+  left: auto !important;
+  right: 5% !important;
+  bottom: 50% !important;
+  transform: translateY(50%) !important;
+  width: 250px !important;
+  height: 250px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  border: 3px solid #6fe4e0 !important;
+  z-index: 2 !important;
+}
+
+.hero-overlap .banner-photo {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  object-position: center !important;
+}
+
+@media(max-width:650px) {
+  .hero-overlap .banner-name {
+    font-size: 48px !important;
+    width: 65% !important;
+  }
+
+  .hero-overlap .banner-photo-wrap {
+    width: 110px !important;
+    height: 110px !important;
+    right: 0 !important;
+  }
+}
+
+
+.hero-overlap .banner-name {
+  left: 3% !important;
+  width: 72% !important;
+  font-size: clamp(55px, 7vw, 95px) !important;
+  white-space: nowrap !important;
+  letter-spacing: -2px !important;
+  text-align: left !important;
+}
+
+@media (max-width: 650px) {
+  .hero-overlap .banner-name {
+    font-size: 38px !important;
+    width: 70% !important;
+  }
+}
+
+ /* FINAL HERO NAME FIX */
+
+.hero-overlap .banner-name {
+  position: absolute !important;
+  left: 3% !important;
+  top: 50% !important;
+
+  transform: translateY(-50%) !important;
+
+  width: 72% !important;
+  max-width: 72% !important;
+
+  font-family: 'Bebas Neue', sans-serif !important;
+  font-size: clamp(115px, 12vw, 110px) !important;
+  
+  
+  /* font ki line he */
+
+
+  white-space: nowrap !important;
+  text-align: left !important;
+  letter-spacing: 1px !important;
+
+  overflow: visible !important;
+  z-index: 3 !important;
+}
+
+.hero-overlap .banner-photo-wrap {
+  left: auto !important;
+  right: 5% !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+}
+
+@media(max-width: 650px) {
+  .hero-overlap .banner-name {
+    font-size: 36px !important;
+    width: 70% !important;
+  }
+}
+
+
+.hero-contact-icons {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 10 !important;
+  margin-top: 20px !important;
+  gap: 14px !important;
+}
+
+.hero-contact-icons a {
+  display: flex !important;
+  width: 48px !important;
+  height: 48px !important;
+  flex-shrink: 0 !important;
+}
+
+.hero-contact-icons {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 16px !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 50px !important;
+  margin-top: 20px !important;
+  position: relative !important;
+  z-index: 999 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.hero-contact-icons a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 45px !important;
+  height: 45px !important;
+  color: white !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  flex-shrink: 0 !important;
+}
+
+/* Fit complete hero section on one screen */
+.hero-overlap .hero-banner {
+  height: 390px !important;
+  min-height: 390px !important;
+}
+
+.hero-overlap .hero-details {
+  padding-top: 5px !important;
+  padding-bottom: 10px !important;
+}
+
+.hero-overlap .hero-detail-copy h2 {
+  margin-top: 5px !important;
+}
+
+.hero-overlap .hero-contact-icons {
+  margin-top: 12px !important;
+}
+
+.hero-overlap .scroll-hint {
+  display: none !important;
+}
+
+.hero-overlap .banner-name {
+  word-spacing: 5¸px !important;
 }

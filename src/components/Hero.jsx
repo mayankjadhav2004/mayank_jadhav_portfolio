@@ -43,6 +43,7 @@ export default function Hero() {
             alt="Mayank Jadhav"
             className="banner-photo"
           />
+          
         </motion.div>
 
         <div className="banner-bottom-note">
